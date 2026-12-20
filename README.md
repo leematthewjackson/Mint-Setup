@@ -60,7 +60,7 @@ cd Mint-Setup
 bash start.sh
 ```
 
-Run as your normal desktop user, not with sudo. The script requests sudo where required for package installation. It does not automatically reboot the machine.
+Run as your normal desktop user, not with sudo. The script requests sudo where required for package installation. After you confirm that the system has been updated and rebooted, APT and Flatpak installation confirmations are accepted automatically. You may still be asked for your sudo password. It does not automatically reboot the machine.
 
 **After the script completes:** save your work and reboot before testing the shortcuts. Cinnamon's Grouped Window List can retain its previous Super + number bindings until the session restarts.
 
@@ -116,6 +116,16 @@ Super is the Windows key (or the Command key on a typical Apple keyboard under L
 | Super + Ctrl + Alt + C | Flameshot screenshot |
 
 Press **Super + Space** and search for **Shutdown** (or Power Off), **Reboot** (or Restart), or **Logout** (or Sign Out) to access the native Cinnamon confirmation dialogs. The terminal and file manager shortcuts use native Cinnamon actions, preserving existing non-conflicting bindings such as Ctrl + Alt + T. The native arrow-based workspace shortcuts remain available. Numbered workspace shortcuts may clash until the final reboot. If conflicts persist, right-click a grouped application on the panel, open **Applet Preferences → Configure → General → Hot Keys**, disable the Super + number application shortcuts and reboot again.
+
+## Health check
+
+After installing and rebooting, run the included read-only health check from the repository directory:
+
+```bash
+bash healthcheck.sh
+```
+
+It reports the operating system and session, installed APT and Flatpak applications, CopyQ autostart, Cinnamon settings and shortcuts, Grouped Window List settings, power menu entries, failed system services and incomplete packages. It does not install anything, change settings or need sudo. Test the shortcuts manually as well.
 
 ## Useful commands
 

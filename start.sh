@@ -20,14 +20,14 @@ esac
 # 1. Applications (Linux Mint system repositories and existing Flathub remote).
 echo '==> Install APT applications'
 sudo apt update
-sudo apt install copyq flameshot nextcloud-desktop micro filezilla vlc
+sudo apt install -y copyq flameshot nextcloud-desktop micro filezilla vlc
 
 echo '==> Install Brave Origin from the official Brave APT repository'
-sudo apt install curl
+sudo apt install -y curl
 sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
 sudo curl -fsSLo /etc/apt/sources.list.d/brave-browser-release.sources https://brave-browser-apt-release.s3.brave.com/brave-browser.sources
 sudo apt update
-sudo apt install brave-origin
+sudo apt install -y brave-origin
 
 echo '==> Install Sublime Text from its official stable APT repository'
 sudo install -d -m 0755 /etc/apt/keyrings
@@ -39,10 +39,10 @@ Suites: apt/stable/
 Signed-By: /etc/apt/keyrings/sublimehq-pub.asc
 APT
 sudo apt update
-sudo apt install sublime-text
+sudo apt install -y sublime-text
 
 echo '==> Install Flatpak applications'
-flatpak install flathub \
+flatpak install -y flathub \
     com.tomjwatson.Emote \
     org.localsend.localsend_app \
     it.mijorus.gearlever
