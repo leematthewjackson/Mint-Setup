@@ -29,16 +29,23 @@ sudo curl -fsSLo /etc/apt/sources.list.d/brave-browser-release.sources https://b
 sudo apt update
 sudo apt install -y brave-origin
 
-echo '==> Install Sublime Text from its official stable APT repository'
-sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://download.sublimetext.com/sublimehq-pub.gpg | sudo tee /etc/apt/keyrings/sublimehq-pub.asc > /dev/null
-sudo tee /etc/apt/sources.list.d/sublime-text.sources > /dev/null <<'APT'
+# Prefer the existing system repositories. Add the vendor repository only if
+# APT has no installable Sublime Text candidate (e.g. on LMDE).
+if candidate=$(LC_ALL=C apt-cache policy sublime-text | awk '$1 == "Candidate:" {print $2}') &&
+    [[ -n "$candidate" && "$candidate" != '(none)' ]]; then
+    echo '==> Install Sublime Text from existing APT repositories'
+else
+    echo '==> Add the official Sublime Text stable APT repository (fallback)'
+    sudo install -d -m 0755 /etc/apt/keyrings
+    curl -fsSL https://download.sublimetext.com/sublimehq-pub.gpg | sudo tee /etc/apt/keyrings/sublimehq-pub.asc > /dev/null
+    sudo tee /etc/apt/sources.list.d/sublime-text.sources > /dev/null <<'APT'
 Types: deb
 URIs: https://download.sublimetext.com/
 Suites: apt/stable/
 Signed-By: /etc/apt/keyrings/sublimehq-pub.asc
 APT
-sudo apt update
+    sudo apt update
+fi
 sudo apt install -y sublime-text
 
 echo '==> Install Flatpak applications'
