@@ -74,11 +74,13 @@ Run as your normal desktop user, not with sudo. The script requests sudo where r
 | Micro | Terminal text editor | APT |
 | FileZilla | FTP/SFTP client | APT |
 | VLC | Media player | APT |
-| Sublime Text | Code editor | Official Sublime Text stable APT repository |
+| Sublime Text | Code editor | Existing APT repositories preferred; official Sublime Text stable APT repository as a fallback |
 | Brave Origin | Web browser | Official Brave APT repository |
 | Emote | Emoji picker | Flathub |
 | LocalSend | Local network file transfers | Flathub |
 | Gear Lever | AppImage management | Flathub |
+
+The script checks whether Sublime Text has an installable APT candidate before adding its official repository. On fresh installations where Mint already supplies the package, no additional Sublime repository is added. If no candidate exists, the script adds the official stable repository and installs from APT. Existing repositories are left unchanged.
 
 The script also installs curl if needed for the Brave repository setup. Firefox and the existing native Mint applications remain installed.
 
