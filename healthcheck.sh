@@ -10,7 +10,7 @@ echo "Session: ${XDG_SESSION_TYPE:-unknown}"
 echo "=== APT APPLICATIONS ==="
 dpkg-query -W -f='${Package}: ${Status}\n' \
   copyq flameshot nextcloud-desktop micro \
-  filezilla vlc brave-origin sublime-text
+  filezilla vlc chromium sublime-text
 
 echo "=== FLATPAK APPLICATIONS ==="
 flatpak list --app --columns=application,version
