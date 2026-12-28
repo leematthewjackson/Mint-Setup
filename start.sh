@@ -20,14 +20,7 @@ esac
 # 1. Applications (Linux Mint system repositories and existing Flathub remote).
 echo '==> Install APT applications'
 sudo apt update
-sudo apt install -y copyq flameshot nextcloud-desktop micro filezilla vlc
-
-echo '==> Install Brave Origin from the official Brave APT repository'
-sudo apt install -y curl
-sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
-sudo curl -fsSLo /etc/apt/sources.list.d/brave-browser-release.sources https://brave-browser-apt-release.s3.brave.com/brave-browser.sources
-sudo apt update
-sudo apt install -y brave-origin
+sudo apt install -y copyq flameshot nextcloud-desktop micro filezilla vlc chromium
 
 # Prefer the existing system repositories. Add the vendor repository only if
 # APT has no installable Sublime Text candidate (e.g. on LMDE).
@@ -36,6 +29,7 @@ if candidate=$(LC_ALL=C apt-cache policy sublime-text | awk '$1 == "Candidate:" 
     echo '==> Install Sublime Text from existing APT repositories'
 else
     echo '==> Add the official Sublime Text stable APT repository (fallback)'
+    sudo apt install -y curl
     sudo install -d -m 0755 /etc/apt/keyrings
     curl -fsSL https://download.sublimetext.com/sublimehq-pub.gpg | sudo tee /etc/apt/keyrings/sublimehq-pub.asc > /dev/null
     sudo tee /etc/apt/sources.list.d/sublime-text.sources > /dev/null <<'APT'
