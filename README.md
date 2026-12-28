@@ -75,14 +75,14 @@ Run as your normal desktop user, not with sudo. The script requests sudo where r
 | FileZilla | FTP/SFTP client | APT |
 | VLC | Media player | APT |
 | Sublime Text | Code editor | Existing APT repositories preferred; official Sublime Text stable APT repository as a fallback |
-| Brave Origin | Web browser | Official Brave APT repository |
+| Chromium | Web browser | APT (Linux Mint or Debian repositories) |
 | Emote | Emoji picker | Flathub |
 | LocalSend | Local network file transfers | Flathub |
 | Gear Lever | AppImage management | Flathub |
 
 The script checks whether Sublime Text has an installable APT candidate before adding its official repository. On fresh installations where Mint already supplies the package, no additional Sublime repository is added. If no candidate exists, the script adds the official stable repository and installs from APT. Existing repositories are left unchanged.
 
-The script also installs curl if needed for the Brave repository setup. Firefox and the existing native Mint applications remain installed.
+The script installs curl only if needed for the Sublime Text repository fallback. Chromium is installed from the existing APT repositories, without adding a browser repository. Firefox and the existing native Mint applications remain installed.
 
 ## What it configures
 
@@ -151,7 +151,7 @@ git pull --ff-only
 bash start.sh
 ```
 
-Adjust the directory if you cloned the repository elsewhere. Reboot after running the updated installer to apply all shortcut changes. The installer does not uninstall applications or remove old configuration from earlier versions. If you previously installed Rofi using this project, remove it and its custom shortcut separately. The installer now creates native menu power launchers, replacing the previous entries of the same name.
+Adjust the directory if you cloned the repository elsewhere. Reboot after running the updated installer to apply all shortcut changes. The installer does not uninstall applications or remove old configuration from earlier versions. If you previously installed Brave Origin using this project, remove it and its APT repository separately if you no longer need them. If you previously installed Rofi using this project, remove it and its custom shortcut separately. The installer now creates native menu power launchers, replacing the previous entries of the same name.
 
 ## Manual setup
 
